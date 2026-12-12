@@ -34,31 +34,6 @@ double Sensor::getMaximo() const{
     return maximo;
 }
 
-void Sensor::setNombre(const std::string &nombre){
-    this->nombre = nombre;
-}
-
-void Sensor::setUnidadDeMedida(const std::string &unidadDeMedida){
-    this->unidadDeMedida = unidadDeMedida;
-}
-
-void Sensor::setValor(double valor){
-    this->valor = valor;
-    ciclosSinActualizar = 0;
-}
-
-void Sensor::setMinimo(double minimo){
-    this->minimo = minimo;
-}
-
-void Sensor::setMaximo(double maximo){
-    this->maximo = maximo;
-}
-
-void Sensor::setValido(bool valido) {
-    this->valido = valido;
-}
-
 void Sensor::actualizar(double nuevoValor) {
     valor = nuevoValor;
     ciclosSinActualizar = 0;

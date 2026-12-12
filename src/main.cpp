@@ -19,9 +19,7 @@ int main() {
     // int ciclo = 0;   // <-- PRUEBA TEMPORAL (descomentar para probar validez temporal)
 
     while (true) {
-        simulador.actualizar();
-
-        std::optional<double> temperatura = simulador.obtenerTemperatura();
+        simulador.actualizar();        
 
         // PRUEBA TEMPORAL: la temperatura deja de llegar después de 20 ciclos
         // if (++ciclo > 20) {
@@ -31,7 +29,7 @@ int main() {
         gateway.actualizarSenales(
             simulador.obtenerVelocidad(),
             simulador.obtenerRPM(),
-            temperatura,
+            simulador.obtenerTemperatura(),
             simulador.obtenerVoltajeBateria(),
             simulador.obtenerPresionAceite()
         );

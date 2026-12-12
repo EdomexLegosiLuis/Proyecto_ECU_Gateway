@@ -32,14 +32,6 @@ class Sensor{
         double getMinimo() const;
         double getMaximo() const;
 
-        //Setters
-        void setNombre(const std::string &nombre);
-        void setUnidadDeMedida(const std::string &unidadDeMedida);
-        void setValor(double valor);
-        void setMinimo(double minimo);
-        void setMaximo(double maximo);
-        void setValido(bool valido);
-
         // Llega un dato nuevo: actualiza valor, reinicia contador y valida rango
         void actualizar(double nuevoValor);
 

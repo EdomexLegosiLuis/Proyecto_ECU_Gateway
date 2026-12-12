@@ -1,6 +1,7 @@
 #pragma once
 
 #include <random>
+#include <optional>
 
 class VehicleSimulator 
 {
@@ -18,6 +19,7 @@ class VehicleSimulator
 
         double acelerador;
 
+        int ciclo = 0;
     public:
 
         VehicleSimulator(unsigned int semilla);
@@ -25,8 +27,8 @@ class VehicleSimulator
         void actualizar();
 
         double obtenerVelocidad() const;
-        double obtenerRPM() const;
-        double obtenerTemperatura() const;
+        double obtenerRPM() const;        
+        std::optional<double> obtenerTemperatura() const;
         double obtenerVoltajeBateria() const;
         double obtenerPresionAceite() const;
 

@@ -68,19 +68,23 @@ double VehicleSimulator::obtenerRPM() const
     return rpm;
 }
 
-double VehicleSimulator::obtenerTemperatura() const
+std::optional<double> VehicleSimulator::obtenerTemperatura() const
 {
+    int fase = ciclo % 100;
+    if (fase >= 40 && fase < 55) return std::nullopt;   // deja de llegar
     return temperatura;
 }
 
 double VehicleSimulator::obtenerVoltajeBateria() const
 {
-    return voltajeBateria;
+    int fase = ciclo % 100;
+    return (fase >= 20 && fase < 30) ? 10.5 : voltajeBateria;
 }
 
 double VehicleSimulator::obtenerPresionAceite() const
 {
-    return presionAceite;
+    int fase = ciclo % 100;
+    return (fase >= 70 && fase < 80) ? 0.4 : presionAceite;
 }
 
 double VehicleSimulator::obtenerAcelerador() const
