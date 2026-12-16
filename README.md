@@ -86,10 +86,6 @@ correcto, se recupera como válida.
 | `DEGRADED` | Una señal **no crítica** es inválida (Voltaje de batería, RPM o Velocidad). Operación limitada. |
 | `SAFE_STATE` | Una señal **crítica** es inválida (Temperatura o Presión de aceite). Tiene prioridad sobre DEGRADED. |
 
-## Instrucciones de compilación
-
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude   src/main.cpp src/VehicleSimulator.cpp src/ECUGateway.cpp   src/ECUControl.cpp src/Dashboard.cpp src/Sensor.cpp   -o proyecto_ecu_gateway
-
 ## Compilación y ejecución
 ```bash
 cmake -S . -B build
