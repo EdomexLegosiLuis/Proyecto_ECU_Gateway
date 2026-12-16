@@ -17,6 +17,9 @@ acelerador(0.0)
 
 void VehicleSimulator::actualizar()
 {
+
+    ++ciclo;
+
     std::uniform_real_distribution<double> cambioAcelerador(-8.0, 8.0);
 
     acelerador += cambioAcelerador(generador);

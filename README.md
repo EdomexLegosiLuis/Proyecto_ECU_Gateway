@@ -30,6 +30,12 @@ VehicleSimulator  ->  ECUGateway  ->  ECUControl  ->  Dashboard
 | `Dashboard` | Muestra el estado de las señales y de la ECU de Control. |
 | `main.cpp` | Solo coordina el ciclo; no contiene lógica de validación ni diagnóstico. |
 
+## STL utilizado
+- `std::vector`: almacena los sensores.
+- `std::find_if`: busca un sensor por nombre.
+- `std::array` y `std::optional`: representan las señales de cada ciclo, lleguen o no.
+- `std::clamp`: limita los valores simulados.
+
 ## Estructura de archivos
 
 ```
@@ -84,11 +90,9 @@ correcto, se recupera como válida.
 
 g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude   src/main.cpp src/VehicleSimulator.cpp src/ECUGateway.cpp   src/ECUControl.cpp src/Dashboard.cpp src/Sensor.cpp   -o proyecto_ecu_gateway
 
-## Instrucciones de ejecución
-
+## Compilación y ejecución
 ```bash
-./proyecto_ecu_gateway
+cmake -S . -B build
+cmake --build build
+./build/ECUGateway
 ```
-
-El Dashboard se refresca cada 500 ms (usa `clear`, por lo que requiere terminal Linux/macOS).
-Detener con `Ctrl + C`.
